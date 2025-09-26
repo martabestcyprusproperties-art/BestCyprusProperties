@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyprus Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define custom CSS variables for the color palette */
+        :root {
+            --color-background: #FCF5EE; /* Soft Ivory/Sand */
+            --color-text: #1F4060; /* Deep Ocean Blue/Teal */
+            --color-accent: #E78E4F; /* Sun-baked Terracotta/Coral */
+            --color-light-gray: #F2E4D8; /* Light Sand */
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--color-text);
+        }
+        .logo-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .testimonial-section {
+            border-left: 5px solid var(--color-accent); 
+        }
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-gray-700 { color: #374151; }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 1.5rem;
+            height: 1.5rem;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Style for the detail page info boxes */
+        .info-box {
+            background-color: var(--color-light-gray);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center">
+
+    <!-- Header and Navigation Section -->
+    <header id="top" class="w-full py-6 px-4 bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <!-- Logo/Brand Name -->
+            <div class="mb-4 md:mb-0">
+                <a href="index.html" class="text-3xl font-bold tracking-wider text-gray-800 logo-font">
+                    <span class="text-accent">Cyprus</span> Living
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex space-x-6 md:space-x-10 text-lg">
+                <a href="index.html" class="font-medium text-gray-700 hover:text-accent transition duration-200">Home</a>
+                <a href="index.html#listings-section" class="font-medium text-gray-700 hover:text-accent transition duration-200">Listings</a>
+                <a href="index.html#services-section" class="font-medium text-gray-700 hover:text-accent transition duration-200">Services</a>
+                <a href="index.html#contact-section" class="font-medium text-gray-700 hover:text-accent transition duration-200">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area - Router Target -->
+    <main class="w-full max-w-5xl px-4 md:px-8 py-12">
+        
+        <!-- HOME PAGE VIEW (Default content) -->
+        <div id="home-view" class="space-y-12">
+            <!-- Hero Section -->
+            <section id="hero-section" class="bg-white p-8 md:p-12 rounded-2xl shadow-lg border-t-4 border-accent">
+                <h2 class="text-4xl md:text-5xl font-semibold leading-tight mb-6">Invest in a Lifestyle. Invest in Cyprus.</h2>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    Discover the unparalleled opportunities in the Cyprus property market. From the bustling cosmopolitan life in Limassol to the tranquil, sun-kissed shores of Paphos, we guide you to your perfect investment. Our curated insights and exclusive listings help you navigate this thriving market with confidence.
+                </p>
+                <div class="mt-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+                    <a href="#listings-section" class="w-full md:w-auto px-6 py-3 rounded-lg font-bold text-white text-center bg-accent hover:bg-opacity-90 transition duration-300 shadow-xl shadow-accent/40">
+                        Explore Listings
+                    </a>
+                    <a href="#" class="w-full md:w-auto px-6 py-3 rounded-lg font-medium text-center border-2 border-accent text-accent hover:bg-accent hover:text-white transition duration-300 shadow-md">
+                        Download Your Essential Guide
+                    </a>
+                </div>
+            </section>
+            
+            <!-- CLIENT TESTIMONIAL SECTION -->
+            <section class="bg-white p-8 md:p-12 rounded-2xl shadow-lg testimonial-section">
+                <h3 class="text-3xl font-semibold mb-4 text-gray-800">Client Success Story</h3>
+                <p class="text-xl md:text-2xl font-light italic leading-relaxed text-gray-700">
+                    "Whether we were seeking a strategic relocation, a Mediterranean lifestyle, or a more tax efficient way to manage our wealth, our advisor demonstrated that **Cyprus offers an exceptional balance of opportunity and quality of life.** Their guidance was invaluable."
+                </p>
+                <div class="mt-6 text-right">
+                    <p class="text-lg font-medium text-gray-800">- Anya K., Investor from London</p>
+                </div>
+            </section>
+
+            <!-- SERVICES SECTION -->
+            <section id="services-section" class="pt-12">
+                <h2 class="text-5xl font-semibold text-center mb-10">Our Services</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Service 1: Investment & Advisory -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-accent transition duration-300 hover:shadow-xl text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        <h3 class="text-3xl font-semibold mb-3 text-accent">Investment Advisory</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Navigate complex investment landscapes with expert advice on market trends, risk assessment, and portfolio diversification across Cyprus's most lucrative districts.
+                        </p>
+                    </div>
+                    <!-- Service 2: Property Acquisition -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-accent transition duration-300 hover:shadow-xl text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        <h3 class="text-3xl font-semibold mb-3 text-accent">Acquisition & Sales</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Comprehensive support for buying or selling luxury residential and commercial properties. We manage viewings, negotiations, and due diligence from start to finish.
+                        </p>
+                    </div>
+                    <!-- Service 3: Legal & Residency -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-accent transition duration-300 hover:shadow-xl text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <h3 class="text-3xl font-semibold mb-3 text-accent">Residency & Legal</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Guidance through the entire permanent residency process, connecting you with trusted legal and tax professionals to ensure a seamless relocation or investment.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURED LISTINGS SECTION - Dynamic Content Target -->
+            <section id="listings-section" class="pt-12">
+                <h2 class="text-5xl font-semibold text-center mb-10">Featured Properties</h2>
+                <p class="text-center text-lg text-gray-700 mb-8">A selection of exceptional homes and high-yield investments.</p>
+                <div id="featured-listings-grid" class="grid md:grid-cols-2 gap-8">
+                    <!-- Listings will be injected here by renderFeaturedListings() -->
+                </div>
+            </section>
+
+            <!-- Newsletter Sign-Up Section -->
+            <section class="mt-12 bg-white p-8 md:p-12 rounded-2xl shadow-lg">
+                <div id="form-container">
+                    <h2 class="text-4xl md:text-5xl font-semibold text-center mb-2">Join Our Exclusive Newsletter</h2>
+                    <p class="text-gray-500 text-center mb-8 text-lg">
+                        Stay up-to-date with the latest Cyprus property news and exclusive insights.
+                    </p>
+
+                    <form id="signup-form" class="space-y-6 max-w-md mx-auto">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-accent focus:border-accent transition duration-300">
+                            <p id="name-error" class="text-red-500 text-sm mt-1 hidden">Please enter your full name.</p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-accent focus:border-accent transition duration-300">
+                            <p id="email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email address.</p>
+                        </div>
+                        <button type="submit" id="subscribe-button" class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-accent hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                            <span id="subscribe-text">Subscribe Now</span>
+                            <div id="subscribe-loading" class="loading-spinner hidden ml-3"></div>
+                        </button>
+                        <p id="form-submission-error" class="text-red-500 text-sm mt-2 hidden text-center">There was an issue subscribing. Please try again later.</p>
+                    </form>
+                </div>
+
+                <!-- Success Message Container -->
+                <div id="success-message" class="hidden text-center transform scale-90 opacity-0 transition-transform duration-500 ease-in-out">
+                    <h2 class="text-4xl font-extrabold text-accent mb-2">Thank you!</h2>
+                    <p class="text-xl text-gray-700">You've been successfully subscribed to our newsletter.</p>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact-section" class="pt-12">
+                <h2 class="text-5xl font-semibold text-center mb-10">Get in Touch</h2>
+                <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg max-w-2xl mx-auto">
+                    <p class="text-center text-lg text-gray-700 mb-8">
+                        Ready to discuss your Cyprus investment goals? Contact us today for a private consultation.
+                    </p>
+                    
+                    <div class="flex flex-col md:flex-row justify-around items-start text-center md:text-left mb-8 space-y-6 md:space-y-0">
+                        <div>
+                            <h4 class="text-xl font-semibold text-accent mb-1">Email</h4>
+                            <p class="text-gray-700">marta.bestcyprusproperties@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-accent mb-1">Phone</h4>
+                            <p class="text-gray-700">+357 97760435</p>
+                        </div>
+                    </div>
+
+                    <!-- Simple Contact Form -->
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="c-name" class="block text-sm font-medium text-gray-700">Your Name</label>
+                            <input type="text" id="c-name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-accent focus:border-accent transition duration-300" placeholder="Your Name">
+                            <p id="c-name-error" class="text-red-500 text-sm mt-1 hidden">Please enter your name.</p>
+                        </div>
+                        <div>
+                            <label for="c-email" class="block text-sm font-medium text-gray-700">Your Email</label>
+                            <input type="email" id="c-email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-accent focus:border-accent transition duration-300" placeholder="Your Email">
+                            <p id="c-email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email.</p>
+                        </div>
+                        <div>
+                            <label for="c-message" class="block text-sm font-medium text-gray-700">Your Message</label>
+                            <textarea id="c-message" rows="4" placeholder="I am interested in properties in Limassol..." required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-accent focus:border-accent transition duration-300"></textarea>
+                            <p id="c-message-error" class="text-red-500 text-sm mt-1 hidden">Please enter your message.</p>
+                        </div>
+                        <button type="submit" id="contact-button" class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-accent hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                            <span id="contact-text">Send Inquiry</span>
+                            <div id="contact-loading" class="loading-spinner hidden ml-3"></div>
+                        </button>
+                        <p id="contact-submission-error" class="text-red-500 text-sm mt-2 hidden text-center">There was an issue sending your message. Please try again later.</p>
+                        <p id="contact-submission-success" class="text-green-600 text-sm mt-2 hidden text-center">Thank you! Your message has been sent.</p>
+                    </form>
+                </div>
+            </section>
+        </div>
+        
+        <!-- PROPERTY DETAILS VIEW (Hidden by default, used for single listings) -->
+        <div id="property-details-view" class="hidden">
+            <!-- Dynamic property details will be injected here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-8 text-sm text-gray-500 border-t border-gray-200 mt-12">
+        &copy; 2025 [Your Company Name]. All rights reserved.
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc,
+            setLogLevel 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        setLogLevel('Debug');
+
+        // --- GLOBAL FIREBASE VARIABLES ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let firebaseConfig = {};
+        if (typeof __firebase_config !== 'undefined') {
+            try {
+                firebaseConfig = JSON.parse(__firebase_config);
+            } catch (e) {
+                console.error("Error parsing __firebase_config:", e);
+            }
+        }
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let db;
+        let auth;
+        let userId = 'anonymous';
+
+        // --- FIREBASE INITIALIZATION AND AUTHENTICATION ---
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            
+            if (initialAuthToken) {
+                signInWithCustomToken(auth, initialAuthToken)
+                    .then((userCredential) => {
+                        userId = userCredential.user.uid;
+                        console.log("Firebase signed in with custom token. User ID:", userId);
+                    })
+                    .catch((error) => {
+                        console.error("Custom token sign-in failed. Falling back to anonymous.", error);
+                        signInAnonymously(auth);
+                    });
+            } else {
+                signInAnonymously(auth)
+                    .then((userCredential) => {
+                        userId = userCredential.user.uid;
+                        console.log("Firebase signed in anonymously. User ID:", userId);
+                    })
+                    .catch((error) => {
+                        console.error("Anonymous sign-in failed:", error);
+                    });
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    userId = user.uid;
+                } else {
+                    userId = 'anonymous';
+                }
+            });
+            
+        } catch(e) {
+            console.error("Firebase Initialization Error. Forms will not submit data.", e);
+        }
+
+        // --- PROPERTY DATA MODEL ---
+        const propertiesData = [
+            {
+                id: 'limassol-001',
+                title: 'Ocean View Penthouse',
+                location: 'Limassol Marina',
+                price: '€2,800,000',
+                description: 'A stunning 3-bedroom residence with panoramic views, private terrace, and access to premium marina amenities.',
+                imgUrl: 'https://placehold.co/800x500/1F4060/E78E4F?text=Limassol+Penthouse',
+                details: {
+                    type: 'Penthouse Apartment',
+                    bedrooms: 3,
+                    bathrooms: 4,
+                    area: '245 sqm',
+                    terrace: '50 sqm',
+                    amenities: ['Private Elevator', 'Smart Home System', 'Underfloor Heating', 'Concierge Service'],
+                    investment: 'Prime investment for rental or luxury living. High capital appreciation expected with marina development.'
+                }
+            },
+            {
+                id: 'paphos-002',
+                title: 'Seaside Retreat Villa',
+                location: 'Coral Bay, Paphos',
+                price: '€1,250,000',
+                description: 'Contemporary 4-bedroom villa with a private pool, set just steps from the beach in a tranquil, sought-after location.',
+                imgUrl: 'https://placehold.co/800x500/E78E4F/1F4060?text=Paphos+Villa',
+                details: {
+                    type: 'Detached Villa',
+                    bedrooms: 4,
+                    bathrooms: 3,
+                    area: '220 sqm',
+                    plot: '580 sqm',
+                    amenities: ['Private Pool', 'Landscaped Garden', '5 min to Coral Bay Beach', 'Solar Panels'],
+                    investment: 'Ideal for lifestyle buyers and high-demand holiday rental market.'
+                }
+            },
+            {
+                id: 'larnaca-003',
+                title: 'Marina View Apartment',
+                location: 'Larnaca City Center',
+                price: '€395,000',
+                description: 'High-return 2-bedroom unit near the new Marina development, ideal for short-term rentals and solid capital growth.',
+                imgUrl: 'https://placehold.co/800x500/1F4060/E78E4F?text=Larnaca+Investment',
+                details: {
+                    type: 'Apartment',
+                    bedrooms: 2,
+                    bathrooms: 1,
+                    area: '85 sqm',
+                    yearBuilt: '2020',
+                    amenities: ['Balcony with Marina View', 'Covered Parking', 'Walking Distance to Amenities', 'High Rental Yield'],
+                    investment: 'Excellent entry point investment with significant future growth potential due to infrastructure projects.'
+                }
+            },
+            {
+                id: 'protaras-004',
+                title: 'Fig Tree Bay Residence',
+                location: 'Protaras Coastline',
+                price: '€980,000',
+                description: 'Exquisite 3-bedroom villa with rooftop garden and direct access to one of Cyprus’s most famous beaches.',
+                imgUrl: 'https://placehold.co/800x500/E78E4F/1F4060?text=Protaras+Luxury',
+                details: {
+                    type: 'Luxury Villa',
+                    bedrooms: 3,
+                    bathrooms: 3,
+                    area: '180 sqm',
+                    views: 'Sea View',
+                    amenities: ['Rooftop Garden', 'Jacuzzi', 'Direct Beach Access', 'Fully Furnished'],
+                    investment: 'Premium holiday home with consistent high-season rental income.'
+                }
+            }
+        ];
+
+        // --- ROUTING AND RENDERING FUNCTIONS ---
+
+        /**
+         * Parses the URL parameters and determines which view to render.
+         */
+        function router() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const page = urlParams.get('page');
+            const propertyId = urlParams.get('id');
+
+            const homeView = document.getElementById('home-view');
+            const detailsView = document.getElementById('property-details-view');
+
+            if (page === 'details' && propertyId) {
+                homeView.classList.add('hidden');
+                detailsView.classList.remove('hidden');
+                renderPropertyDetails(propertyId);
+            } else {
+                detailsView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                // Ensure the home page listings are always rendered on load
+                renderFeaturedListings(); 
+            }
+        }
+
+        /**
+         * Renders the featured listings on the home page using data model.
+         */
+        function renderFeaturedListings() {
+            const grid = document.getElementById('featured-listings-grid');
+            if (!grid) return; 
+
+            grid.innerHTML = propertiesData.map(property => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg transition duration-300 hover:shadow-xl">
+                    <img src="${property.imgUrl}" onerror="this.src='https://placehold.co/800x500/1F4060/E78E4F?text=${property.title.replace(/\s/g, '+')}'" alt="${property.title}" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-semibold text-gray-800 mb-2">${property.title}</h3>
+                        <p class="text-gray-500 mb-4">${property.location} | ${property.price}</p>
+                        <p class="text-gray-700">${property.description}</p>
+                        <a href="index.html?page=details&id=${property.id}" class="mt-4 inline-block text-accent hover:underline font-medium">View Details &rarr;</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Renders the full details for a single property.
+         */
+        function renderPropertyDetails(propertyId) {
+            const detailsView = document.getElementById('property-details-view');
+            const property = propertiesData.find(p => p.id === propertyId);
+            
+            if (!property) {
+                detailsView.innerHTML = `
+                    <div class="p-12 text-center bg-white rounded-2xl shadow-lg mt-8">
+                        <h2 class="text-4xl font-bold text-red-500">404</h2>
+                        <p class="text-xl text-gray-700 mt-2">Property not found.</p>
+                        <a href="index.html" class="mt-4 inline-block text-accent hover:underline font-medium">&larr; Back to Listings</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const detailsHtml = Object.entries(property.details)
+                .map(([key, value]) => {
+                    const displayKey = key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1');
+                    const displayValue = Array.isArray(value) ? value.join(', ') : value;
+                    return `
+                        <div class="info-box p-4 rounded-lg">
+                            <h4 class="text-lg font-semibold text-accent">${displayKey}</h4>
+                            <p class="text-gray-700">${displayValue}</p>
+                        </div>
+                    `;
+                }).join('');
+
+            detailsView.innerHTML = `
+                <button onclick="window.location.href='index.html#listings-section'" class="flex items-center text-accent hover:underline mb-8 font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Back to Featured Listings
+                </button>
+
+                <div class="bg-white p-6 md:p-10 rounded-2xl shadow-xl border-t-4 border-accent">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800">${property.title}</h1>
+                    <p class="text-2xl text-accent font-semibold mt-2 mb-6">${property.price}</p>
+
+                    <!-- Property Image -->
+                    <img src="${property.imgUrl}" onerror="this.src='https://placehold.co/1000x600/1F4060/E78E4F?text=${property.title.replace(/\s/g, '+')}'" alt="${property.title}" class="w-full h-64 md:h-96 object-cover rounded-xl shadow-md mb-8">
+
+                    <!-- Location and Short Description -->
+                    <div class="mb-8">
+                        <h3 class="text-3xl font-semibold mb-3">Location: ${property.location}</h3>
+                        <p class="text-lg text-gray-700 leading-relaxed">${property.description}</p>
+                    </div>
+
+                    <!-- Key Details Grid -->
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-800 border-b border-gray-200 pb-2">Key Specifications</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
+                        ${detailsHtml}
+                    </div>
+
+                    <!-- Contact Block -->
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 text-center">
+                        <h3 class="text-3xl font-semibold mb-4">Inquire About This Property</h3>
+                        <p class="text-gray-700 mb-6">Use the contact form below or call us directly to arrange a viewing.</p>
+                        <a href="index.html#contact-section" class="w-full md:w-auto inline-flex justify-center items-center py-3 px-8 rounded-lg font-bold text-white bg-accent hover:bg-opacity-90 transition duration-300 shadow-lg">
+                            Schedule Consultation
+                        </a>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0); // Scroll to the top of the new page
+        }
+        
+        // --- UTILITY FUNCTIONS (Kept from previous response for forms) ---
+        
+        function toggleLoading(buttonId, isLoading, defaultText) {
+            const button = document.getElementById(buttonId);
+            const textSpan = document.getElementById(buttonId.replace('-button', '-text'));
+            const loadingSpinner = document.getElementById(buttonId.replace('-button', '-loading'));
+
+            button.disabled = isLoading;
+            if (isLoading) {
+                textSpan.textContent = '';
+                loadingSpinner.classList.remove('hidden');
+            } else {
+                textSpan.textContent = defaultText;
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        function showSuccessAnimation(formContainerId, successMessageId) {
+            const formContainer = document.getElementById(formContainerId);
+            const successMessage = document.getElementById(successMessageId);
+            
+            formContainer.classList.add('scale-90', 'opacity-0');
+            
+            setTimeout(() => {
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    successMessage.classList.add('scale-100', 'opacity-100');
+                    successMessage.classList.remove('scale-90', 'opacity-0');
+                }, 50);
+            }, 500);
+        }
+
+        // --- FIRESTORE SUBMISSION FUNCTIONS (Kept from previous response) ---
+
+        async function saveNewsletterSubscriber(name, email) {
+            if (!db) {
+                document.getElementById('form-submission-error').classList.remove('hidden');
+                console.error("Firestore not initialized.");
+                return;
+            }
+
+            const subscribersRef = collection(db, 'artifacts', appId, 'public', 'data', 'subscribers');
+            
+            try {
+                await addDoc(subscribersRef, {
+                    name: name,
+                    email: email,
+                    source: 'Newsletter Signup',
+                    timestamp: new Date().toISOString()
+                });
+                return true;
+            } catch (e) {
+                console.error("Error saving subscriber:", e);
+                return false;
+            }
+        }
+
+        async function saveContactInquiry(name, email, message) {
+            if (!db) {
+                document.getElementById('contact-submission-error').classList.remove('hidden');
+                console.error("Firestore not initialized.");
+                return;
+            }
+            
+            const inquiriesRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+
+            try {
+                await addDoc(inquiriesRef, {
+                    name: name,
+                    email: email,
+                    message: message,
+                    userId: userId,
+                    timestamp: new Date().toISOString()
+                });
+                return true;
+            } catch (e) {
+                console.error("Error saving inquiry:", e);
+                return false;
+            }
+        }
+        
+        // --- FORM EVENT LISTENERS ---
+
+        document.getElementById('signup-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            document.getElementById('form-submission-error').classList.add('hidden');
+            document.getElementById('name-error').classList.add('hidden');
+            document.getElementById('email-error').classList.add('hidden');
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            let isValid = true;
+            if (name === "") { document.getElementById('name-error').classList.remove('hidden'); isValid = false; }
+            if (!email.match(/^\S+@\S+\.\S+$/)) { document.getElementById('email-error').classList.remove('hidden'); isValid = false; }
+            if (!isValid) return;
+
+            toggleLoading('subscribe-button', true, 'Subscribe Now');
+            const success = await saveNewsletterSubscriber(name, email);
+            toggleLoading('subscribe-button', false, 'Subscribe Now');
+
+            if (success) {
+                showSuccessAnimation('form-container', 'success-message');
+            } else {
+                document.getElementById('form-submission-error').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            document.getElementById('contact-submission-error').classList.add('hidden');
+            document.getElementById('contact-submission-success').classList.add('hidden');
+            
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const message = document.getElementById('c-message').value.trim();
+
+            let isValid = true;
+            if (name === "") { document.getElementById('c-name-error').classList.remove('hidden'); isValid = false; }
+            if (!email.match(/^\S+@\S+\.\S+$/)) { document.getElementById('c-email-error').classList.remove('hidden'); isValid = false; }
+            if (message === "") { document.getElementById('c-message-error').classList.remove('hidden'); isValid = false; }
+            if (!isValid) return;
+
+            toggleLoading('contact-button', true, 'Send Inquiry');
+            const success = await saveContactInquiry(name, email, message);
+            toggleLoading('contact-button', false, 'Send Inquiry');
+
+            if (success) {
+                document.getElementById('contact-submission-success').classList.remove('hidden');
+                this.reset(); 
+            } else {
+                document.getElementById('contact-submission-error').classList.remove('hidden');
+            }
+        });
+        
+        // --- INITIALIZATION ---
+        // Listen for back/forward button clicks and hash changes
+        window.addEventListener('popstate', router); 
+        window.addEventListener('load', router); 
+    </script>
+</body>
+</html>
